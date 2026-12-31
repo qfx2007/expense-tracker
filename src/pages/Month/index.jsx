@@ -1,19 +1,40 @@
 import { NavBar, DatePicker } from 'antd-mobile'
 import { useState } from 'react'
 import classNames from 'classnames'
+import dayjs from 'dayjs'
+import { useSelector } from 'react-redux'
+import { useMemo } from 'react'
 import './index.scss'
+import _ from 'lodash'
 
 const Month = () => {
   // 控制弹框的打开和关闭
   const [dateVisible, setDateVisible] = useState(false)
+  // 控制时间显示
+  const [currentDate, setCurrentDate] = useState(() => {
+    return dayjs(new Date()).format('YYYY-MM')
+  })
+
+  // 按月做数据的分组
+  const billList = useSelector(state => state.bill.billList)
+  const monthGroup = useMemo(() => {
+    // return出去计算之后的值
+    return _.groupBy(billList, (item) => dayjs(item.date).format('YYYY-MM'))
+    // _.groupBy(集合, 分组函数)
+    // - 参数1：要分组的数组/集合
+    // - 参数2：分组函数，接收每个元素，返回一个“分组键”（字符串/数字等）
+    // - 返回值：普通对象，key 是分组键，value 是对应元素组成的数组
+  }, [billList])
+  console.log(monthGroup)
 
   // 确认回调
   const onConfirm = (date) => {
     setDateVisible(false)
     // 其他逻辑
-
-    // console.log(date);
-    
+    console.log(date);
+    const formatDate = dayjs(date).format('YYYY-MM')
+    console.log(formatDate)
+    setCurrentDate(formatDate)
   }
 
   return (
@@ -21,12 +42,12 @@ const Month = () => {
       <NavBar className="nav" backArrow={false}>
         月度收支
       </NavBar>
-      <div className="content" onClick={() => setDateVisible(true)}>
+      <div className="content">
         <div className="header">
           {/* 时间切换区域 */}
-          <div className="date">
+          <div className="date" onClick={() => setDateVisible(true)}>
             <span className="text">
-              2023 | 3月账单
+              { currentDate } 账单
             </span>
             {/* 思路：根据当前弹框打开的状态控制expand类名是否存在 */}
             <span className={classNames('arrow', dateVisible && 'expand')}></span>
