@@ -27,6 +27,31 @@ const Month = () => {
   }, [billList])
   console.log(monthGroup)
 
+  const [currentMonthList, setMonthList] = useState([])
+  const monthResult = useMemo(() => {
+    // 一次遍历：同时累计支出和收入，最后算结余
+    const { pay, income } = currentMonthList.reduce(
+      (acc, item) => {
+        // 按类型累加金额
+        if (item.type === 'pay') {
+          acc.pay += item.money
+        } else if (item.type === 'income') {
+          acc.income += item.money
+        }
+        return acc
+      },
+      { pay: 0, income: 0 } // 初始累计值
+    )
+
+    // 结余 = 收入 - 支出（财务上的净结余）
+    return {
+      pay,
+      income,
+      total: income + pay
+    }
+  }, [currentMonthList]) // currentMonthList 变化时自动重新计算，否则用缓存
+
+
   // 确认回调
   const onConfirm = (date) => {
     setDateVisible(false)
@@ -34,6 +59,7 @@ const Month = () => {
     console.log(date);
     const formatDate = dayjs(date).format('YYYY-MM')
     console.log(formatDate)
+    setMonthList(monthGroup[formatDate])
     setCurrentDate(formatDate)
   }
 
@@ -56,15 +82,15 @@ const Month = () => {
           {/* 统计区域 */}
           <div className='twoLineOverview'>
             <div className="item">
-              <span className="money">{100}</span>
+              <span className="money">{monthResult.pay.toFixed(2)}</span>
               <span className="type">支出</span>
             </div>
             <div className="item">
-              <span className="money">{200}</span>
+              <span className="money">{monthResult.income.toFixed(2)}</span>
               <span className="type">收入</span>
             </div>
             <div className="item">
-              <span className="money">{200}</span>
+              <span className="money">{monthResult.total.toFixed(2)}</span>
               <span className="type">结余</span>
             </div>
           </div>
