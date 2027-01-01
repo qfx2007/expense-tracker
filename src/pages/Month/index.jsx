@@ -114,11 +114,13 @@ const Month = () => {
         </div>
 
         {/* 单日列表统计 */}
-        {Object.entries(
-          _.groupBy(currentMonthList, (item) => dayjs(item.date).format('MM-DD'))
-        ).map(([date, list]) => (
-          <DailyBill key={date} date={date} billList={list} />
-        ))}
+        <div className="billList">
+          {Object.entries(
+            _.groupBy(currentMonthList, (item) => dayjs(item.date).format('MM-DD'))
+          ).map(([date, list]) => (
+            <DailyBill key={date} date={date} billList={list} />
+          ))}
+        </div>
 
       </div>
     </div >
