@@ -38,9 +38,11 @@ const getBillList = () => {
 }
 const addBillList = (data) => {
     return async (dispatch) => {
+        // 不传 id，由 json-server 按现有最大 id 自增生成，并在响应中返回带 id 的数据
         const res = await axios.post('http://localhost:8888/ka', data)
         // 触发同步reducer
         dispatch(addBill(res.data))
+        return res.data
     }
 }
 
