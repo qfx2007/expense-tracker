@@ -118,6 +118,20 @@
       "date": "2027-01-01T06:17:22.216Z",
       "useFor": "drinks",
       "id": 24
+    },
+    {
+      "type": "pay",
+      "money": -60,
+      "date": "2027-01-01T06:24:53.712Z",
+      "useFor": "food",
+      "id": 25
+    },
+    {
+      "type": "pay",
+      "money": -6,
+      "date": "2027-01-01T06:25:30.449Z",
+      "useFor": "food",
+      "id": 26
     }
   ]
 }
