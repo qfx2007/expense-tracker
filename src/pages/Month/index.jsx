@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux'
 import { useEffect, useMemo } from 'react'
 import './index.scss'
 import _ from 'lodash'
+import DailyBill from '@/components/BillList/index.jsx'
 
 const Month = () => {
   // 控制弹框的打开和关闭
@@ -40,9 +41,9 @@ const Month = () => {
       (acc, item) => {
         // 按类型累加金额
         if (item.type === 'pay') {
-          acc.pay += item.money
+          acc.pay += Math.abs(item.money)
         } else if (item.type === 'income') {
-          acc.income += item.money
+          acc.income += Math.abs(item.money)
         }
         return acc
       },
@@ -57,8 +58,6 @@ const Month = () => {
     }
   }, [currentMonthList]) // currentMonthList 变化时自动重新计算，否则用缓存
 
-  // 初始化的时候把当前月的统计数据显示出来
-  
   
   // 确认回调
   const onConfirm = (date) => {
@@ -113,6 +112,14 @@ const Month = () => {
             max={new Date()}
           />
         </div>
+
+        {/* 单日列表统计 */}
+        {Object.entries(
+          _.groupBy(currentMonthList, (item) => dayjs(item.date).format('MM-DD'))
+        ).map(([date, list]) => (
+          <DailyBill key={date} date={date} billList={list} />
+        ))}
+
       </div>
     </div >
   )
