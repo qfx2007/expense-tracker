@@ -3,7 +3,7 @@ import { useState } from 'react'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
 import { useSelector } from 'react-redux'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import './index.scss'
 import _ from 'lodash'
 
@@ -28,9 +28,15 @@ const Month = () => {
   console.log(monthGroup)
 
   const [currentMonthList, setMonthList] = useState([])
+
+  // 初始化的时候把当前月的统计数据显示出来
+  useEffect(() => {
+    setMonthList(monthGroup[currentDate] || [])
+  }, [monthGroup, currentDate])
+
   const monthResult = useMemo(() => {
     // 一次遍历：同时累计支出和收入，最后算结余
-    const { pay, income } = currentMonthList.reduce(
+    const { pay, income } = (currentMonthList || []).reduce(
       (acc, item) => {
         // 按类型累加金额
         if (item.type === 'pay') {
@@ -47,11 +53,13 @@ const Month = () => {
     return {
       pay,
       income,
-      total: income + pay
+      total: income - pay
     }
   }, [currentMonthList]) // currentMonthList 变化时自动重新计算，否则用缓存
 
-
+  // 初始化的时候把当前月的统计数据显示出来
+  
+  
   // 确认回调
   const onConfirm = (date) => {
     setDateVisible(false)
@@ -59,7 +67,7 @@ const Month = () => {
     console.log(date);
     const formatDate = dayjs(date).format('YYYY-MM')
     console.log(formatDate)
-    setMonthList(monthGroup[formatDate])
+    setMonthList(monthGroup[formatDate] || [])   //避免选中的月份没有账单
     setCurrentDate(formatDate)
   }
 
