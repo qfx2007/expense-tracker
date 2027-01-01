@@ -1,6 +1,6 @@
 import { TabBar } from "antd-mobile"
 import { useEffect } from "react"
-import { Outlet, useNavigate } from "react-router-dom"
+import { Outlet, useNavigate, useLocation } from "react-router-dom"
 import { useDispatch } from 'react-redux'
 import { getBillList } from "@/store/modules/billStore"
 import './index.scss'
@@ -37,6 +37,7 @@ const Layout = () => {
 
   // 切换菜单跳转路由
   const navigate = useNavigate()
+  const location = useLocation()
   const swithRoute = (path) => {
     // console.log(path)
     navigate(path)
@@ -48,7 +49,7 @@ const Layout = () => {
         <Outlet />
       </div>
       <div className="footer">
-        <TabBar onChange={swithRoute}> 
+        <TabBar activeKey={location.pathname} onChange={swithRoute}>
           {tabs.map(item => (
             <TabBar.Item key={item.key} icon={item.icon} title={item.title} />
           ))}
