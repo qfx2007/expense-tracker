@@ -133,5 +133,93 @@
       "useFor": "food",
       "id": 26
     }
+  ],
+  
+  "savingsSummary": {
+    "total": 23000,
+    "addedThisMonth": 1200,
+    "expiringThisMonth": 1
+  },
+  "deposits": [
+    {
+      "id": "demo-1",
+      "bankName": "示例银行 A",
+      "amount": 10000,
+      "depositDate": "2027-01-02",
+      "maturityDate": "2028-01-02",
+      "status": "存续中",
+      "mark": "A",
+      "theme": "green"
+    },
+    {
+      "id": "demo-2",
+      "bankName": "示例银行 B",
+      "amount": 5000,
+      "depositDate": "2026-12-05",
+      "maturityDate": "2028-12-15",
+      "status": "存续中",
+      "mark": "B",
+      "theme": "red"
+    },
+    {
+      "id": "demo-3",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    },
+    {
+      "id": "demo-4",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    },
+    {
+      "id": "demo-5",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    },
+    {
+      "id": "demo-6",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    },
+    {
+      "id": "demo-7",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    },
+    {
+      "id": "demo-8",
+      "bankName": "示例银行 C",
+      "amount": 8000,
+      "depositDate": "2026-07-02",
+      "maturityDate": "2027-01-02",
+      "status": "已续存",
+      "mark": "C",
+      "theme": "teal"
+    }
   ]
 }

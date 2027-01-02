@@ -28,7 +28,7 @@ const More = () => {
         desc: '积少成多，慢慢攒出自己的小金库',
         icon: <CollectMoneyOutline />,
         theme: 'orange',
-        onClick: () => Toast.show({ content: '存款功能开发中，敬请期待' })
+        onClick: () => navigate('/savings')
       }
     ],
     [

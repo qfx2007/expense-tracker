@@ -3,6 +3,7 @@ import Month from '@/pages/Month/index.jsx'
 import New from '@/pages/New/index.jsx'
 import Year from '@/pages/Year/index.jsx'
 import More from '@/pages/More/index.jsx'
+import Savings from '@/pages/Savings/index.jsx'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 
 const router = createBrowserRouter([
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
             {
                 path: 'more',
                 element: <More />
+            },
+            {
+                path: 'savings',
+                element: <Savings />
             }
         ]
     },

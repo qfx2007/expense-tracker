@@ -49,7 +49,7 @@ const Layout = () => {
         <Outlet />
       </div>
       <div className="footer">
-        <TabBar activeKey={location.pathname} onChange={swithRoute}>
+        <TabBar activeKey={location.pathname === '/savings' ? '/more' : location.pathname} onChange={swithRoute}>
           {tabs.map(item => (
             <TabBar.Item key={item.key} icon={item.icon} title={item.title} />
           ))}
