@@ -26,7 +26,7 @@ const Month = () => {
     // - 参数2：分组函数，接收每个元素，返回一个“分组键”（字符串/数字等）
     // - 返回值：普通对象，key 是分组键，value 是对应元素组成的数组
   }, [billList])
-  console.log(monthGroup)
+  // console.log(monthGroup)
 
   const [currentMonthList, setMonthList] = useState([])
 
@@ -63,9 +63,9 @@ const Month = () => {
   const onConfirm = (date) => {
     setDateVisible(false)
     // 其他逻辑
-    console.log(date);
+    // console.log(date);
     const formatDate = dayjs(date).format('YYYY-MM')
-    console.log(formatDate)
+    // console.log(formatDate)
     setMonthList(monthGroup[formatDate] || [])   //避免选中的月份没有账单
     setCurrentDate(formatDate)
   }

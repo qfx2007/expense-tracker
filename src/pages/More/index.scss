@@ -1,0 +1,115 @@
+.morePage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff, #f7f8fa 100%);
+  background-size: 100% 220px;
+  background-repeat: no-repeat;
+  background-color: #f7f8fa;
+  color: #191d26;
+
+  .nav {
+    --adm-font-size-10: 16px;
+    color: #121826;
+    background-color: transparent;
+  }
+
+  // 原生通栏分隔线列表，不使用卡片包裹
+  .menuGroup {
+    background-color: #fff;
+    border-top: 1px solid #f0f1f3;
+    border-bottom: 1px solid #f0f1f3;
+
+    // 第二组「设置」与上一组拉开间距
+    & + .menuGroup {
+      margin-top: 12px;
+    }
+
+    .menuItem {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 16px 16px 16px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      // 从文字区域开始的分隔线，更像原生列表
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 72px;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: #f0f1f3;
+      }
+
+      &:active {
+        background-color: #f5f6f8;
+
+        .menuIcon {
+          transform: scale(0.94);
+        }
+      }
+    }
+
+    .menuIcon {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-right: 16px;
+      border-radius: 10px;
+      font-size: 20px;
+      transition: transform 0.2s;
+
+      &.green {
+        color: #56a166;
+        background-color: rgba(105, 174, 120, 0.14);
+      }
+
+      &.orange {
+        color: #e58a2b;
+        background-color: rgba(245, 166, 35, 0.14);
+      }
+
+      &.blue {
+        color: #4d8fe8;
+        background-color: rgba(77, 143, 232, 0.13);
+      }
+    }
+
+    .menuText {
+      flex: 1;
+      min-width: 0;
+
+      .menuTitle {
+        font-size: 16px;
+        font-weight: 500;
+        color: #191d26;
+      }
+
+      .menuDesc {
+        margin-top: 3px;
+        font-size: 12px;
+        color: #9aa0a8;
+      }
+    }
+
+    .menuArrow {
+      font-size: 16px;
+      color: #c4c9d1;
+    }
+  }
+
+  // 底部居中文案，使用主题色
+  .moreFooter {
+    margin-top: auto;
+    padding-bottom: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--adm-color-primary, #69ae78);
+  }
+}

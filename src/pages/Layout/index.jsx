@@ -6,7 +6,7 @@ import { getBillList } from "@/store/modules/billStore"
 import './index.scss'
 import {
   BillOutline,
-  CalculatorOutline,
+  AppstoreOutline,
   AddCircleOutline
 } from 'antd-mobile-icons'
 
@@ -23,9 +23,9 @@ const tabs = [
     icon: <AddCircleOutline />,
   },
   {
-    key: '/year',
-    title: '年度账单',
-    icon: <CalculatorOutline />,
+    key: '/more',
+    title: '更多',
+    icon: <AppstoreOutline />,
   },
 ]
 
