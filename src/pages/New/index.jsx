@@ -18,7 +18,8 @@ const New = () => {
   // 收集金额
   const [money, setMoney] = useState(0)
   const moneyChange = (value) => {
-    setMoney(value)
+    // 输入金额统一保存为正数，收支方向由账单类型决定
+    setMoney(String(value).replace(/-/g, ''))
   }
 
   // 收集账单类型
@@ -38,10 +39,20 @@ const New = () => {
   const dispatch = useDispatch()
   // 保存账单
   const saveBill = async () => {
+    // 金额统一取正数，确保数据中支出为负数、收入为正数
+    const amount = Math.abs(Number(money))
+    if (amount <= 0) {
+      Toast.show({
+        icon: 'fail',
+        content: '请输入正确的金额'
+      })
+      return
+    }
+
     // 收集表单数据
     const data = {
       type: billType,
-      money: billType === 'pay' ? -money : +money,
+      money: billType === 'pay' ? -amount : amount,
       // 转成 ISO 字符串，与模拟数据格式一致，如 2026-12-31T16:00:00.000Z
       date: dayjs(date).toISOString(),
       useFor: useFor

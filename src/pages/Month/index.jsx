@@ -7,6 +7,7 @@ import { useEffect, useMemo } from 'react'
 import './index.scss'
 import _ from 'lodash'
 import DailyBill from '@/components/BillList/index.jsx'
+import { summarizeBills } from '@/utils/bill'
 
 const Month = () => {
   // 控制弹框的打开和关闭
@@ -36,26 +37,7 @@ const Month = () => {
   }, [monthGroup, currentDate])
 
   const monthResult = useMemo(() => {
-    // 一次遍历：同时累计支出和收入，最后算结余
-    const { pay, income } = (currentMonthList || []).reduce(
-      (acc, item) => {
-        // 按类型累加金额
-        if (item.type === 'pay') {
-          acc.pay += Math.abs(item.money)
-        } else if (item.type === 'income') {
-          acc.income += Math.abs(item.money)
-        }
-        return acc
-      },
-      { pay: 0, income: 0 } // 初始累计值
-    )
-
-    // 结余 = 收入 - 支出（财务上的净结余）
-    return {
-      pay,
-      income,
-      total: income - pay
-    }
+    return summarizeBills(currentMonthList)
   }, [currentMonthList]) // currentMonthList 变化时自动重新计算，否则用缓存
 
   

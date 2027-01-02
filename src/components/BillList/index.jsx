@@ -1,22 +1,15 @@
 import classNames from 'classnames'
 import './index.scss'
 import { useMemo, useState } from 'react'
+import { summarizeBills } from '@/utils/bill'
 import { billTypeToName } from '@/contants/index'
 import Icon from '@/components/Icon/index.jsx'
 
 // 接收
 const DailyBill = ({ date, billList = [] }) => {
   const dayResult = useMemo(() => {
-    // 计算单日统计
-    // 支出  /  收入  /  结余
-    const pay = billList.filter(item => item.type === 'pay').reduce((a, c) => a + Math.abs(c.money), 0)
-    const income = billList.filter(item => item.type === 'income').reduce((a, c) => a + Math.abs(c.money), 0)
-    return {
-      pay,
-      income,
-      total: income - pay
-    }
-
+    // 计算单日统计：支出 / 收入 / 结余
+    return summarizeBills(billList)
   }, [billList])
 
   // 控制展开收起
